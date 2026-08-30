@@ -1,6 +1,8 @@
 **Free, open-source ERP and MES for job shops: job cards on the floor, books in the office, one database.**
 
-Forge is a self-hosted manufacturing-shop operations platform covering the full **quote-to-cash** lifecycle — leads, quotes, sales orders, jobs, a kanban shop floor, time tracking, inventory, purchasing, shipping, invoicing, payments and returns — plus parts/BOM management, quality control, an employee training LMS, document signing and an optional AI assistant. It runs as a Docker Compose stack on one box, or split across several, with no Kubernetes commitment.
+Forge is a self-hosted operations platform covering the full **quote-to-cash** lifecycle — leads, quotes, sales orders, jobs, a kanban shop floor, time tracking, inventory, purchasing, shipping, invoicing, payments and returns — plus parts/BOM management, quality control, an employee training LMS, document signing and an optional AI assistant. It runs as a Docker Compose stack on one box, or split across several, with no Kubernetes commitment.
+
+Job shops are the primary audience, but the same binary also carries a professional-services shape and a retail/marketplace commerce layer, chosen by preset at setup — see [[Business Shapes]].
 
 🌐 [forge.armoryworks.com](https://forge.armoryworks.com) · 🏭 built by [Armory Works](https://armoryworks.com) · ⚖️ Apache 2.0
 
@@ -19,6 +21,13 @@ Forge is a self-hosted manufacturing-shop operations platform covering the full 
 | Look up what a specific screen or field does | **[[Feature Reference]]** |
 | See a screen's flows and layout | **[[UI Flows]]** |
 | Find a document in the repo | **[[Documentation Map]]** |
+| Try it without installing anything | **[[Try Forge First]]** |
+| Integrate another system with Forge | **[[API Access]]** |
+| Run it in production | **[[Hardening a Production Install]]** · **[[Backup and Restore]]** · **[[Upgrades and Rollback]]** |
+| Get it onto phones and the floor | **[[Mobile and Offline]]** · **[[Shop Floor Kiosk]]** |
+| Load real data and go live | **[[First Week]]** |
+| Know what it *doesn't* do | **[[Limits and Non-Goals]]** |
+| Set up a development environment | **[[Developer Setup]]** |
 | Contribute code or docs | **[[Contributing]]** |
 | Decode the jargon | **[[Glossary]]** |
 | Ask the obvious question | **[[FAQ]]** |

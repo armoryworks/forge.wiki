@@ -48,7 +48,39 @@ No. The optional AI runs on local Ollama with pgvector for retrieval, in your ow
 
 ### Does it work offline on the floor?
 
-There is a PWA layer with a service worker, an IndexedDB cache and an offline action queue that syncs when the connection returns. See [offline.md](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/offline.md).
+Partly, and the distinction matters. In a **browser or installed PWA**, a service worker prefetches the app shell and caches recent API reads, so the app opens and shows recent data without a network — **but you cannot save**. The offline write queue engages only in the **native mobile shell**, and only for a fixed set of floor actions. Full detail on [[Mobile and Offline]].
+
+### Everything works, but I never entered any credentials.
+
+That is the mock posture, and it is the shipped default. Most external integrations resolve to mock implementations returning fabricated data, so an evaluation box can appear to have QuickBooks, shipping and AI all working. Your install's readiness report tells you which enabled capabilities have nothing behind them — [[Configuration and Integrations]].
+
+### I set up SSO and everyone gets "No account found".
+
+Working as designed: **SSO never provisions accounts.** Create the user in Forge first, and their identity links on their first federated sign-in. Roles come from the local account, never from the identity provider — [[Configuration and Integrations]].
+
+### How do I get an API token, and where are the API docs?
+
+`POST /api/v1/auth/login`, then send the JWT as a bearer token; there is no refresh token, and an MFA-enabled account returns a challenge rather than a token on the first call. The interactive Scalar reference is served by the API itself but **only in `Development`**. See [[API Access]].
+
+### How do I restore a backup?
+
+Deliberately by hand: there is **no restore subcommand**. A snapshot is a `pg_dump` plus an object-storage mirror, and restoring means stopping the API, running `pg_restore`, and mirroring the buckets back. Also note that snapshots contain neither `.env` nor your TLS material, and nothing copies them off the box for you — [[Backup and Restore]].
+
+### I upgraded and now the app says a column doesn't exist.
+
+The schema reconcile did not run. It is gated on a flag that ships off, is auto-enabled only for release deploys, and silently reports success when the database is on a different machine — [[Upgrades and Rollback]].
+
+### Is Forge only for job shops?
+
+That is the primary audience, but the same binary also carries a professional-services shape and a retail/marketplace commerce layer, selected by preset — [[Business Shapes]].
+
+### Can I run two companies on one install?
+
+No. There is no tenant dimension in the data model — one install is one company. You get multiple *sites* and multiple currencies, but two legal entities means two stacks — [[Data Ownership and Export]].
+
+### Can I get my data back out?
+
+Yes, and without going through us: a full database dump and import from the admin UI in an open format, per-domain CSV/XLSX exports, and a read-only BI surface. Nothing phones home — [[Data Ownership and Export]].
 
 ### How do workers log in on the floor?
 
@@ -56,7 +88,7 @@ By badge. Tier 1 is an RFID/NFC tap plus a PIN, tier 2 a barcode scan plus a PIN
 
 ### Where do I report a bug?
 
-In the repo that owns the code — see the table on [[Home]]. Cross-cutting design questions go on the umbrella repo.
+In the repo that owns the code — see the table on [[Home]]. Cross-cutting design questions go on the umbrella repo. **Security problems are the exception: do not open a public issue** — see [[Contributing]].
 
 ### Where's the authoritative documentation?
 

@@ -2,6 +2,8 @@ Forge documents every feature, form field, API endpoint, status lifecycle and va
 
 **How to use it:** end users find their feature and read the overview plus field reference; developers treat it as the spec when building or modifying; integrators start at the API reference and database schema.
 
+> **These docs vary in freshness.** Where a doc and the code disagree, the code wins and the doc is a bug — two known cases are annotated below. Several substantial subsystems have no reference doc at all yet; those rows point at wiki pages instead.
+
 *Base path for every link below: `docs/functional-reference/`.*
 
 ### Core application
@@ -53,7 +55,7 @@ Forge documents every feature, form field, API endpoint, status lifecycle and va
 | Vendors | [vendors.md](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/vendors.md) | Profiles, scorecards, addresses, accounting boundary |
 | Purchase orders | [purchase-orders.md](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/purchase-orders.md) | Creation, lines, receiving, blanket POs, releases |
 | Purchasing / RFQs | [purchasing.md](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/purchasing.md) | RFQ workflow, vendor comparison, award, PO auto-generation |
-| Shipments | [shipments.md](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/shipments.md) | Packing, shipping, carrier integration, tracking, labels |
+| Shipments | [shipments.md](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/shipments.md) | Packing, shipping, carrier integration, tracking, labels. **Stale:** the doc says carrier APIs are "planned but not yet implemented"; real adapters ship with rate-shopping and label purchase — [[Configuration and Integrations]] |
 
 ### Finance
 
@@ -114,7 +116,17 @@ Forge documents every feature, form field, API endpoint, status lifecycle and va
 
 | Document | Covers |
 |---|---|
-| [API reference](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/api-reference.md) | Authentication, pagination, error format, endpoints by domain |
+| [API reference](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/api-reference.md) | Authentication, pagination, error format, endpoints by domain. Says nothing about API keys, idempotency or webhooks — start at [[API Access]] |
 | [Database schema](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/database-schema.md) | Entities, relationships, enums, pgvector, naming conventions |
 | [Roles & permissions](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/roles-permissions.md) | Roles, feature access matrix, API permissions, kiosk tiers, MFA policy |
-| [Integrations](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/integrations.md) | Accounting, shipping, USPS, Ollama AI, MinIO, e-signing, SMTP, Hangfire |
+| [Integrations](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/integrations.md) | Accounting, shipping, USPS, Ollama AI, MinIO, e-signing, SMTP, Hangfire. Predates the current settings system — [[Configuration and Integrations]] is authoritative on where credentials live |
+
+### Documented on the wiki, no reference doc yet
+
+| Subsystem | Where |
+|---|---|
+| Gated sequences, approvals and the workflow engine | [[Workflow, Gates and Approvals]] |
+| Sales channels, retail and marketplace | [[Business Shapes]] |
+| Label overrides, languages and branding | [[Customizing an Install]] |
+| Roles, role templates and MFA | [[Access and Roles]] |
+| Communications capture (mailbox and call logging) | Off by default; see the `CROSS` capabilities in the catalog |

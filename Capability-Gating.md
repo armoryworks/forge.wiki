@@ -44,7 +44,7 @@ Three layers, all reading the same snapshot:
 2. **`CapabilityGateBehavior`** — a MediatR pipeline behaviour, so a command is refused even if it is reached from somewhere other than its controller.
 3. **The UI** — surfaces are hidden rather than shown-then-denied.
 
-A disabled capability yields a clean refusal rather than a 500 or a half-rendered screen. `CapabilityDependencyResolver` enforces the relationships between capabilities, so enabling one that depends on another can't leave an install in an incoherent state, and `CapabilitySnapshotProvider` caches the resolved state per request.
+A disabled capability yields a clean refusal rather than a 500 or a half-rendered screen. Concretely that is a **403 carrying an `X-Capability-Disabled: CAP-…` header** and an error envelope whose `code` is `capability-disabled` — which is how a client tells "switched off for this install" apart from "you lack the role". [[API Access]] has the full error contract. `CapabilityDependencyResolver` enforces the relationships between capabilities, so enabling one that depends on another can't leave an install in an incoherent state, and `CapabilitySnapshotProvider` caches the resolved state per request.
 
 Two rules worth knowing before you add a gate:
 
@@ -55,10 +55,24 @@ Two rules worth knowing before you add a gate:
 
 Nobody wants to answer 170 yes/no questions. Forge ships **nine named presets plus an explicit Custom opt-out**, and a discovery wizard that recommends one from a short interview about how the shop actually works.
 
-The recommendation engine is stateless — it maps answers to a preset. Applying a preset is a single bulk toggle of the capability set: start from the catalog's default-on baseline, remove what the preset explicitly disables, add what it explicitly enables. `PRESET-CUSTOM` is empty by design; applying it substitutes the catalog defaults.
+The recommendation engine is stateless — it maps answers to a preset. `PRESET-CUSTOM` is empty by design; applying it substitutes the catalog defaults.
+
+**Applying a preset does more than flip capability flags.** The capability set is resolved and toggled through the same bulk substrate that gives you atomicity, validation, an audit trail and a live broadcast — and then each bundle the preset carries is applied in turn: terminology, roles and role templates, kanban track types and their stages, reference data, report visibility, dashboards, workflow definitions, and a cloud-storage folder map. Only some presets carry the reshaping bundles.
+
+The part an admin should know *before* clicking is that **the conflict policy differs per layer**: terminology skips keys an admin has hand-edited, roles are add-only so re-applying never strips a granted permission, track types upsert by code, and the folder map is replaced wholesale. Re-applying a preset that already matches is a deliberate no-op with an audit row.
 
 Modules (`ModuleCatalog.cs`) are the coarser, user-facing grouping the wizard speaks in — inventory, purchasing, sales and quoting, production, shipping, invoicing, quality, planning and scheduling, people.
+
+## A capability being on does not mean the feature is wired
+
+Switching a capability on makes a surface exist. It does not make the thing behind it real: a stock install resolves most external integrations to mock implementations returning fabricated data. The install's **readiness report** is what tells you which enabled capabilities still have no credentials behind them. Check it before believing a feature works — see [[Configuration and Integrations]].
 
 ## Terminology is configuration, not a fork
 
 A related mechanism worth knowing: `TerminologyService` and `TerminologyPipe` remap entity labels as admin configuration. Whether a shop calls the central object a *Job*, a *Work Order* or a *Project* is a settings row, not a code change.
+
+Terminology is distinct from the other two ways words change in Forge: it renames the *entity* across the app, while per-install **label overrides** replace individual interface strings and **translation** carries them between languages. All three are covered on [[Customizing an Install]].
+
+## Roles are the other axis
+
+Capabilities decide what this install *has*; roles decide what a person may *do* with it. They compose — a surface must be both enabled and permitted — and they are administered separately. See [[Access and Roles]].

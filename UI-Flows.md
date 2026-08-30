@@ -1,5 +1,7 @@
 [`docs/ui-flows/`](https://github.com/armoryworks/forge/tree/main/docs/ui-flows) describes each feature's complete UI structure — screens, routes, dialogs, user flows and a UX analysis. It exists to train the in-app help system and to onboard humans, and it complements [[Feature Reference]]: the functional reference tells you what a field *means*, the UI flow tells you what the *screen* does.
 
+> These flows describe the **desktop employee shell**. The phone web UI, the native app shell, the shop-floor kiosk and the customer portal are separate surfaces with their own chrome and auth — see [[App Surfaces]].
+
 | # | Flow | Doc |
 |---|---|---|
 | 00 | App Shell & Navigation | [00-app-shell.md](https://github.com/armoryworks/forge/blob/main/docs/ui-flows/00-app-shell.md) |

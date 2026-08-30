@@ -11,7 +11,9 @@ Canonical reference: [`docs/architecture.md`](https://github.com/armoryworks/for
 | Backups | Scheduled `pg_dump` sidecar | `forge-backup` |
 | Optional | Ollama (AI), Coqui (TTS), DocuSeal (signing), Seq (logs), GlitchTip (crash reports) | profile-gated |
 
-Also in the mix: OpenAPI + Scalar for API docs, Three.js for inline STL rendering, Playwright and Vitest for tests.
+Also in the mix: Three.js for inline STL rendering, and Playwright and Vitest for tests.
+
+An interactive API reference (OpenAPI plus a Scalar UI) is served **by the API itself, and only when `ASPNETCORE_ENVIRONMENT` is `Development`** — which is what a stock install ships. Setting `Production`, recommended for a real deployment, removes it. See [[API Access]].
 
 ## Backend layering
 
@@ -35,7 +37,7 @@ This is the single most important architectural fact to know before touching the
 
 - Schema changes = edit the `forge-db` schema tree, then regenerate the SQL the API embeds.
 - The API's `SchemaBootstrapper` provisions a **fresh** database from that assembled schema and is a **no-op on an existing one** — it does not reconcile drift.
-- Upgrades of a populated install go through the `forge-deploy` schema reconcile step.
+- Upgrades of a populated install go through the `forge-deploy` schema reconcile step — which is **gated on a flag that ships off**, and is auto-enabled only on release deploys. See [[Upgrades and Rollback]].
 - Consequence for developers: a stale local database volume will not self-heal. Reconcile it with the forge-db harness rather than expecting startup to fix it.
 
 The reason for the split is that some of the schema cannot be expressed by an ORM migration generator at all — the vector-search extension behind document search, and the database triggers that make posted accounting entries immutable.
@@ -46,7 +48,9 @@ Time is injected, never read from the ambient clock. `IClock` (`forge.core/Inter
 
 ## Authentication
 
-ASP.NET Identity with JWT bearer tokens for the SPA and refresh-token rotation. Roles are additive — a user can hold several.
+ASP.NET Identity with JWT bearer tokens for the SPA. Roles are additive — a user can hold several, and the seeded set is fixed rather than something an admin extends; see [[Access and Roles]].
+
+**There is no refresh token.** Forge issues one signed JWT and rotates it in place: refreshing swaps the session identifier (`jti`) registered against the token, and every request validates that `jti` against the session table, so revocation survives an API restart. The mechanics an integrator needs are on [[API Access]].
 
 Authentication is **tiered**, because a shop floor and an office need different things:
 
@@ -63,7 +67,7 @@ OAuth tokens for the accounting provider are held on a single company-level conn
 
 ## Real-time and background work
 
-SignalR carries the live surface — board sync, notifications, timers and chat run over dedicated hubs, with reconnection handling and a connection banner in the UI. Hangfire runs the scheduled and deferred work.
+SignalR carries the live surface over five hubs — `/hubs/board`, `/hubs/notifications`, `/hubs/timer`, `/hubs/chat` and `/hubs/accounting` — with reconnection handling and a connection banner in the UI. They sit **outside** the `api/v1` prefix and authenticate by query-string token, since a WebSocket cannot set an `Authorization` header; [[API Access]] has the mechanics. Hangfire runs the scheduled and deferred work, in-process in the API container — see [[Limits and Non-Goals]] for what that means for scale.
 
 ## Pluggable accounting
 
@@ -76,4 +80,8 @@ Forge's coding standards are backed by tests and lint rules rather than prose al
 - `forge-api` — architecture tests under `forge.tests/Architecture/` cover capability gating on controllers and source standards (clock usage, try/catch in controllers, file size).
 - `forge-ui` — `npm run lint:standards` covers console logging, hardcoded colours, unjustified `!important`, inline templates and raw form controls.
 
-Before pushing UI work, run the local gates: `npm run lint && npm run lint:i18n && npm run test -- --watch=false`. Translations live only at `public/assets/i18n/{en,es}.json` with enforced 1:1 parity between locales.
+Before pushing UI work, run the local gates — [[Contributing]] carries the exact CI sequence, which is longer than it looks. Shipped translations live only at `public/assets/i18n/{en,es}.json` with enforced 1:1 parity between locales; that is a *contributor* rule about the build-time catalogs. At runtime an install registers its own languages and can override any label without a rebuild — see [[Customizing an Install]].
+
+## Four things called "workflow"
+
+Forge has four distinct mechanisms that share the word, answering four different questions: the gated sequence engine (*may this step proceed?*), workflow definitions and runs (*where is this user in a multi-step form?*), approval workflows (*who has to say yes?*) and status entries (*what state was this in, and when?*). [[Workflow, Gates and Approvals]] disambiguates them.
