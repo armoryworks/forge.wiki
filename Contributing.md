@@ -1,5 +1,3 @@
-# Contributing
-
 The project-wide contributor guide is [`CONTRIBUTING.md`](https://github.com/armoryworks/forge/blob/main/CONTRIBUTING.md) in the umbrella repo, with per-repo specifics (build instructions, test commands) in each sibling repo's own `CONTRIBUTING.md`. Behaviour expectations are in the [Code of Conduct](https://github.com/armoryworks/forge/blob/main/CODE_OF_CONDUCT.md). Forge is licensed [Apache 2.0](https://github.com/armoryworks/forge/blob/main/LICENSE).
 
 ## Where to file it

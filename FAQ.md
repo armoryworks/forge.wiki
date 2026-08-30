@@ -1,5 +1,3 @@
-# FAQ
-
 ### Is Forge actually free?
 
 Yes — Apache 2.0, self-hosted, no seat licence. You provide the hardware and the operating effort. See the [LICENSE](https://github.com/armoryworks/forge/blob/main/LICENSE).

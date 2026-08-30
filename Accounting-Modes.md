@@ -1,5 +1,3 @@
-# Accounting Modes
-
 Forge is built for shops that already keep their books somewhere — and for shops that don't. Which of those you are changes how a large part of the app behaves, so it is worth understanding before you install.
 
 Canonical reference: [`docs/architecture.md`](https://github.com/armoryworks/forge/blob/main/docs/architecture.md) (§ Standalone vs Integrated Mode) and the accounting suite plan under [`docs/delivery/complete/accounting-suite/`](https://github.com/armoryworks/forge/tree/main/docs/delivery/complete/accounting-suite).

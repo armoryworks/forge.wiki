@@ -1,5 +1,3 @@
-# Forge
-
 **Free, open-source ERP and MES for job shops: job cards on the floor, books in the office, one database.**
 
 Forge is a self-hosted manufacturing-shop operations platform covering the full **quote-to-cash** lifecycle — leads, quotes, sales orders, jobs, a kanban shop floor, time tracking, inventory, purchasing, shipping, invoicing, payments and returns — plus parts/BOM management, quality control, an employee training LMS, document signing and an optional AI assistant. It runs as a Docker Compose stack on one box, or split across several, with no Kubernetes commitment.

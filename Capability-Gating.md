@@ -1,5 +1,3 @@
-# Capability Gating
-
 Canonical reference: [`docs/functional-reference/capabilities.md`](https://github.com/armoryworks/forge/blob/main/docs/functional-reference/capabilities.md). The authoritative list is the code: `forge.api/Capabilities/CapabilityCatalog.cs` in [forge-api](https://github.com/armoryworks/forge-api).
 
 ## What it is

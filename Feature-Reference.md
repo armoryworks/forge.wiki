@@ -1,5 +1,3 @@
-# Feature Reference
-
 Forge documents every feature, form field, API endpoint, status lifecycle and validation rule in [`docs/functional-reference/`](https://github.com/armoryworks/forge/tree/main/docs/functional-reference). That directory is the single source of truth for what the application does. This page is the index.
 
 **How to use it:** end users find their feature and read the overview plus field reference; developers treat it as the spec when building or modifying; integrators start at the API reference and database schema.

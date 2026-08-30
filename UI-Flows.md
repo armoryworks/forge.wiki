@@ -1,5 +1,3 @@
-# UI Flows
-
 [`docs/ui-flows/`](https://github.com/armoryworks/forge/tree/main/docs/ui-flows) describes each feature's complete UI structure — screens, routes, dialogs, user flows and a UX analysis. It exists to train the in-app help system and to onboard humans, and it complements [[Feature Reference]]: the functional reference tells you what a field *means*, the UI flow tells you what the *screen* does.
 
 | # | Flow | Doc |

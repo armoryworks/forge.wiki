@@ -1,5 +1,3 @@
-# Documentation Map
-
 Where everything lives in [`docs/`](https://github.com/armoryworks/forge/tree/main/docs), and where a new doc belongs. The rulebook itself is [`docs/README.md`](https://github.com/armoryworks/forge/blob/main/docs/README.md) — read it before adding anything.
 
 ## Two kinds of docs, two organising principles

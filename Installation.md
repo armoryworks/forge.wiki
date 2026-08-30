@@ -1,5 +1,3 @@
-# Installation
-
 Forge installs as a Docker Compose stack. Everything below runs **on the machine that will host Forge**.
 
 > The canonical, always-current instructions are the [umbrella README](https://github.com/armoryworks/forge/blob/main/README.md#installing-forge) and the [forge-deploy README](https://github.com/armoryworks/forge-deploy#readme). This page is the orientation: what the steps are and which one you actually need.

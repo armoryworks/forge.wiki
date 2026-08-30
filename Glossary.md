@@ -1,5 +1,3 @@
-# Glossary
-
 Job-shop and ERP vocabulary as Forge uses it. Where a term has a Forge-specific twist, that's called out.
 
 ## The shop

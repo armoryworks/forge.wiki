@@ -1,5 +1,3 @@
-# Architecture
-
 Canonical reference: [`docs/architecture.md`](https://github.com/armoryworks/forge/blob/main/docs/architecture.md), [`docs/libraries.md`](https://github.com/armoryworks/forge/blob/main/docs/libraries.md), [`docs/coding-standards.md`](https://github.com/armoryworks/forge/blob/main/docs/coding-standards.md).
 
 ## The stack
