@@ -1,0 +1,1 @@
+[Forge](https://github.com/armoryworks/forge) · Apache 2.0 · built by [Armory Works](https://armoryworks.com) — this wiki maps the docs; the authoritative detail lives in [`docs/`](https://github.com/armoryworks/forge/tree/main/docs).
