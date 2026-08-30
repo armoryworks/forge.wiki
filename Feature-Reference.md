@@ -125,7 +125,7 @@ Forge documents every feature, form field, API endpoint, status lifecycle and va
 
 | Subsystem | Where |
 |---|---|
-| Gated sequences, approvals and the workflow engine | [[Workflow, Gates and Approvals]] |
+| Gated sequences, approvals and the workflow engine | [[Workflow, Gates and Approvals|Workflow-Gates-and-Approvals]] |
 | Sales channels, retail and marketplace | [[Business Shapes]] |
 | Label overrides, languages and branding | [[Customizing an Install]] |
 | Roles, role templates and MFA | [[Access and Roles]] |

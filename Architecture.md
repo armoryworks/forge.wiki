@@ -84,4 +84,4 @@ Before pushing UI work, run the local gates — [[Contributing]] carries the exa
 
 ## Four things called "workflow"
 
-Forge has four distinct mechanisms that share the word, answering four different questions: the gated sequence engine (*may this step proceed?*), workflow definitions and runs (*where is this user in a multi-step form?*), approval workflows (*who has to say yes?*) and status entries (*what state was this in, and when?*). [[Workflow, Gates and Approvals]] disambiguates them.
+Forge has four distinct mechanisms that share the word, answering four different questions: the gated sequence engine (*may this step proceed?*), workflow definitions and runs (*where is this user in a multi-step form?*), approval workflows (*who has to say yes?*) and status entries (*what state was this in, and when?*). [[Workflow, Gates and Approvals|Workflow-Gates-and-Approvals]] disambiguates them.

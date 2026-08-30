@@ -30,7 +30,7 @@
 - [[API Access]]
 - [[Architecture]]
 - [[Capability Gating]]
-- [[Workflow, Gates and Approvals]]
+- [[Workflow, Gates and Approvals|Workflow-Gates-and-Approvals]]
 - [[Data Ownership and Export]]
 - [[Glossary]]
 
