@@ -42,6 +42,19 @@ Browse: [pending](https://github.com/armoryworks/forge/tree/main/docs/delivery/p
 
 Every doc carries frontmatter — `title`, `type`, `status`, `id`, `updated`. Tooling enforces placement and shape; see [§6 Enforcement](https://github.com/armoryworks/forge/blob/main/docs/README.md) in the docs README.
 
+## Where the wikis fit
+
+The umbrella repo's wiki — this one — is the **hub**: product-level orientation that is true of Forge as a
+whole. Each sibling repo has its own **spoke** wiki carrying component depth: layout, conventions, traps and
+the workflows specific to that codebase. The rule between them mirrors the rule between wiki and `docs/`:
+a concept lives in exactly one place, and everything else links to it.
+
+| Layer | Holds | Example |
+|---|---|---|
+| Hub wiki | Product truth and orientation | What capability gating is |
+| Spoke wiki | Component depth for one repo | How to add a capability-gated controller |
+| `docs/` in the umbrella repo | Canonical reference and delivery record | Every capability, field by field |
+
 ## A standing warning about drift
 
 Documentation in a fast-moving beta goes stale, and a stale doc is worse than a missing one because it is believed. Two habits keep it honest here:

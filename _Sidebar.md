@@ -39,5 +39,13 @@
 - [[Contributing]]
 - [[Documentation Map]]
 
+**Repo wikis**
+- [forge-deploy](https://github.com/armoryworks/forge-deploy/wiki)
+- [forge-api](https://github.com/armoryworks/forge-api/wiki)
+- [forge-ui](https://github.com/armoryworks/forge-ui/wiki)
+- [forge-db](https://github.com/armoryworks/forge-db/wiki)
+- [forge-test](https://github.com/armoryworks/forge-test/wiki)
+- [forge-voice](https://github.com/armoryworks/forge-voice/wiki)
+
 ---
 [Repo](https://github.com/armoryworks/forge) · [Install](https://github.com/armoryworks/forge-deploy) · [Site](https://forge.armoryworks.com)

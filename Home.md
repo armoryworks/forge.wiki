@@ -36,15 +36,20 @@ Job shops are the primary audience, but the same binary also carries a professio
 
 Forge is a multi-repo project. This wiki lives on the umbrella repo; the code is in siblings.
 
-| Repo | What it owns |
-|---|---|
-| [forge](https://github.com/armoryworks/forge) | Umbrella: product docs, specs, delivery plans, governance, release manifest |
-| [forge-deploy](https://github.com/armoryworks/forge-deploy) | docker-compose, `setup.sh`, the `forge-deploy` CLI — **start here to install** |
-| [forge-ui](https://github.com/armoryworks/forge-ui) | Angular frontend (SPA) |
-| [forge-api](https://github.com/armoryworks/forge-api) | .NET API — MediatR/CQRS, EF Core as the query-mapping layer |
-| [forge-db](https://github.com/armoryworks/forge-db) | The database project: desired-state SQL + the reconcile harness that owns the schema |
-| [forge-test](https://github.com/armoryworks/forge-test) | Public test/demo SPA and manual test plans |
-| [forge-voice](https://github.com/armoryworks/forge-voice) | Asterisk-based voice / telephony integration |
+| Repo | What it owns | Wiki |
+|---|---|---|
+| [forge](https://github.com/armoryworks/forge) | Umbrella: product docs, specs, delivery plans, governance, release manifest | *you are here* |
+| [forge-deploy](https://github.com/armoryworks/forge-deploy) | docker-compose, `setup.sh`, the `forge-deploy` CLI — **start here to install** | [wiki](https://github.com/armoryworks/forge-deploy/wiki) |
+| [forge-ui](https://github.com/armoryworks/forge-ui) | Angular frontend (SPA) | [wiki](https://github.com/armoryworks/forge-ui/wiki) |
+| [forge-api](https://github.com/armoryworks/forge-api) | .NET API — MediatR/CQRS, EF Core as the query-mapping layer | [wiki](https://github.com/armoryworks/forge-api/wiki) |
+| [forge-db](https://github.com/armoryworks/forge-db) | The database project: desired-state SQL + the reconcile harness that owns the schema | [wiki](https://github.com/armoryworks/forge-db/wiki) |
+| [forge-test](https://github.com/armoryworks/forge-test) | Acceptance-case library and the public test/demo SPA | [wiki](https://github.com/armoryworks/forge-test/wiki) |
+| [forge-voice](https://github.com/armoryworks/forge-voice) | Asterisk-based outbound calling | [wiki](https://github.com/armoryworks/forge-voice/wiki) |
+
+**This wiki is the hub.** It carries the product-level answers — what Forge is, what it can be configured
+into, how to run it. Each sibling repo's wiki is a spoke carrying the depth that belongs to that component:
+how it is laid out, how to work on it, its own conventions and traps. Concepts live here once; the spokes
+link to them rather than restating them.
 
 Open issues and PRs in the repo that owns the affected code. Cross-cutting design discussion belongs on the umbrella repo.
 
